@@ -7,6 +7,10 @@ const env = {
     uri: process.env.MONGODB_URI || '',
     dbName: process.env.MONGODB_DB_NAME || '',
   },
+  jwt: {
+    secret: process.env.JWT_SECRET || '',
+    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  },
   cors: {
     origin: process.env.CORS_ORIGIN || '*',
   },
@@ -14,5 +18,9 @@ const env = {
 
 env.isProduction = env.nodeEnv === 'production';
 env.isDevelopment = env.nodeEnv === 'development';
+
+if (env.isProduction && !env.jwt.secret) {
+  throw new Error('JWT_SECRET is required in production');
+}
 
 module.exports = env;
